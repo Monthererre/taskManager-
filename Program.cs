@@ -19,6 +19,18 @@ namespace TaskProjectTracker
                 // Display welcome screen
                 DisplayWelcomeScreen();
 
+                // Ask if user wants to run tests first
+                Console.Write("Would you like to run unit tests first? (y/n): ");
+                string runTests = Console.ReadLine()?.ToLower() ?? "n";
+                
+                if (runTests == "y" || runTests == "yes")
+                {
+                    Console.Clear();
+                    Tests.TestRunner.RunAllTests();
+                    Console.WriteLine("\nPress any key to continue to main application...");
+                    Console.ReadKey();
+                }
+
                 // Initialize logger (Singleton pattern)
                 var logger = Logger.GetInstance();
                 logger.LogInfo("Application initializing...");
